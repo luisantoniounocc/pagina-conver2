@@ -1,0 +1,1143 @@
+/*
+ * Archivo CSS completo para el sitio web
+ * Versión: 2.7 (Fondo de modal blanco definitivo)
+ * Descripción: Incluye estilos para todas las secciones principales,
+ * con énfasis en efectos visuales, degradados y animaciones.
+ */
+
+/* ===== 1. Variables y Estilos Generales ===== */
+:root {
+    --color-primario: #2c3e50;
+    --color-secundario: #3498db;
+    --color-terciario: #e74c3c;
+    --color-texto: #333;
+    --color-fondo: #f8f9fa;
+    --color-blanco: #fff;
+    --color-negro: #000;
+    --sombra: 0 4px 8px rgba(0, 0, 0, 0.1);
+    --transicion: all 0.3s ease;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--color-texto);
+    background-color: var(--color-fondo);
+    overflow-x: hidden;
+    padding-top: 56px; /* Espacio para la barra de navegación fija */
+}
+
+/* AQUÍ ESTÁ EL CAMBIO CRUCIAL */
+body.modal-open {
+    overflow: hidden !important;
+    padding-right: 0 !important;
+    background-color: #fff !important; /* Asegura que el fondo del body sea blanco */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+}
+
+/* ===== 2. Estilos para Secciones Principales (Inicio, Preloader) ===== */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.95);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease-out;
+}
+
+.spinner {
+    border: 8px solid #f3f3f3;
+    border-top: 8px solid var(--color-secundario);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 2s linear infinite;
+    margin-bottom: 20px;
+}
+
+.loading-text {
+    font-family: 'Arial', sans-serif;
+    font-size: 1.5em;
+    color: #333;
+    font-weight: bold;
+}
+
+#inicio {
+    background-image: url('../img/fondo.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.texto-bienvenida {
+    position: absolute;
+    top: 12%;
+    left: 64%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    font-family: 'Poppins', sans-serif;
+    font-size: 8rem;
+    font-weight: 700;
+    color: var(--color-blanco);
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+    animation: fadeIn 1.5s ease-out, cambiarColorFlotante 5s ease-in-out infinite alternate;
+}
+
+.texto-bienvenida span {
+    font-size: 10rem;
+    font-family: 'Abril Fatface', serif;
+    font-weight: bold;
+    display: block;
+    line-height: 1;
+}
+
+.texto-direccion {
+    position: absolute;
+    bottom: 10%;
+    left: 60%;
+    transform: translateX(-50%);
+    z-index: 2;
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-blanco);
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+    animation: fadeIn 1.5s ease-out, cambiarColorFlotante 5s ease-in-out infinite alternate;
+    white-space: nowrap;
+}
+
+/* ===== 3. Estilos de Navegación y Elementos Flotantes (WhatsApp) ===== */
+.navbar {
+    background: linear-gradient(90deg, #3498db, #f39c12, #2c3e50);
+    background-size: 200% 100%;
+    animation: gradientShift 15s linear infinite;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    transition: background 0.5s ease;
+    padding: 10px 20px;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 20px;
+    color: #fff !important;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    transition: all 0.4s ease;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05) rotate(-2deg);
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+}
+
+.navbar-nav .nav-link {
+    font-size: 16px;
+    font-weight: 600;
+    color: #f8f9fa !important;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: inline-block;
+    position: relative;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* CAMBIO SOLICITADO: EFECTO HOVER PARA MENÚS */
+.navbar-nav .nav-link:hover {
+    color: #2200ffff !important; /* Rosa elegante */
+    transform: translateY(-5px);
+    text-shadow: 0 0 15px #ff0033ff;
+}
+
+.navbar-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #ff0080ff, #ff0202ff);
+    transition: width 0.3s ease-out;
+}
+
+.navbar-nav .nav-link:hover::after {
+    width: 100%;
+}
+
+.navbar-toggler {
+    border: 2px solid rgba(255, 255, 255, 0.6) !important;
+    transition: border-color 0.3s;
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+    transition: background-image 0.3s;
+}
+
+.whatsapp-float {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    z-index: 999;
+    background-color: #03c349ff;
+    padding: 6px;
+    border-radius: 50%;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s;
+    color: white;
+    font-size: 30px;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+}
+
+.whatsapp-icon {
+    width: 30px;
+    height: 30px;
+    filter: invert(1);
+}
+
+/* ===== 4. Estilos de Títulos y Botones ===== */
+.titulo-certificados {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 25px 15px;
+    border-radius: 10px;
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    background: linear-gradient(270deg, #ff2f00ff, #ff0088ff, #00ff3cff, #00ddffffrgba(98, 0, 255, 1)f2);
+    background-size: 1000% 100%;
+    animation: brillaFondo 10s linear infinite;
+}
+
+.titulo-certificados h1 {
+    color: white;
+    font-size: 34px;
+    font-weight: bold;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+}
+
+.frase-espectacular {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 10px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+    font-style: italic;
+    letter-spacing: 1.2px;
+    animation: brilloFrase 6s ease-in-out infinite;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.titulo-brillante {
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 30px;
+    background: linear-gradient(270deg, #ff5733, #ffc300, #28a745, #17a2b8, #6610f2);
+    background-size: 1000% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: brillaTexto 8s linear infinite;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.seccion-botones {
+    background-image: linear-gradient(to right, #000033, #000000);
+    padding: 30px 0;
+    border-radius: 12px;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    width: 95%;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    transition: background 0.5s ease-in-out;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.icono-boton {
+    width: 280px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.icono-boton:hover {
+    transform: scale(1.05);
+}
+
+.cuadro-img {
+    width: 410px;
+    height: 350px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.cuadro-img:hover {
+    transform: scale(1.05);
+}
+
+/* ===== 5. Estilos de Secciones Adicionales (Quiénes Somos, Redes Sociales, Ubicación, Footer) ===== */
+.seccion-quienes-somos {
+    padding: 100px 0;
+    background: linear-gradient(135deg, #0080ffff, #ffffffff, #ffffffff);
+    background-size: 200% 200%;
+    animation: gradientAnimation 10s ease infinite;
+    position: relative;
+    overflow: hidden;
+}
+
+.seccion-quienes-somos::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('img/fondo-textura.png') center/cover no-repeat;
+    opacity: 0.03;
+    z-index: 0;
+}
+
+.seccion-quienes-somos .container {
+    position: relative;
+    z-index: 1;
+}
+
+.seccion-quienes-somos h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3.5rem;
+    color: #2c3e50;
+    margin-bottom: 50px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    display: inline-block;
+}
+
+.seccion-quienes-somos h2::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #3498db, #ff009dff);
+    border-radius: 2px;
+}
+
+.seccion-quienes-somos p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #34495e;
+    margin-bottom: 30px;
+    position: relative;
+    padding-left: 20px;
+    border-left: 3px solid #3498db;
+}
+
+.seccion-quienes-somos strong {
+    color: #e74c3c;
+    font-weight: 600;
+}
+
+.mision-vision-box {
+    background: white;
+    border-radius: 15px;
+    padding: 40px 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border-top: 5px solid transparent;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.mision-vision-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(52, 152, 219, 0.1), rgba(46, 204, 113, 0.1));
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.mision-vision-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+.mision-vision-box:hover::before {
+    opacity: 1;
+}
+
+.mision-vision-box.mision {
+    border-top-color: #3498db;
+}
+
+.mision-vision-box.vision {
+    border-top-color: #2ecc71;
+}
+
+.mision-vision-box h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2rem;
+    color: #2c3e50;
+    margin-bottom: 25px;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.mision-vision-box h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: currentColor;
+}
+
+.mision-vision-box p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #7f8c8d;
+    margin-bottom: 0;
+    padding-left: 0;
+    border-left: none;
+}
+
+.seccion-redes-sociales {
+    padding: 100px 0;
+    background: linear-gradient(135deg, #a80077, #6610f2, #fdbb2d);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+.seccion-redes-sociales h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 3.2rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.seccion-redes-sociales h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 50px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+}
+
+.social-icons-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.social-icon-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    height: 90px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    color: white;
+    font-size: 40px;
+    text-decoration: none !important;
+}
+
+.social-icon-link:hover {
+    transform: translateY(-10px) scale(1.1);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+.social-icon-link.facebook {
+    background: linear-gradient(45deg, #1877f2, #0d5ab8);
+}
+.social-icon-link.youtube {
+    background: linear-gradient(45deg, #ff0000, #cc0000);
+}
+.social-icon-link.instagram {
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+}
+.social-icon-link.tiktok {
+    background: linear-gradient(45deg, #010101, #69c9d0);
+}
+.social-icon-link.twitter {
+    background: linear-gradient(45deg, #1da1f2, #0e85d8);
+}
+
+.redes-llamada-accion {
+    margin-top: 50px;
+    font-family: 'Montserrat', sans-serif;
+    color: white;
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.seccion-ubicacion {
+    background: linear-gradient(270deg, #ff6b6b, #f06292, #ba68c8, #64b5f6, #4dd0e1);
+    background-size: 200% 200%;
+    animation: gradientAnimation 15s ease infinite alternate;
+    padding: 60px 0;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.seccion-ubicacion h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 44px;
+    font-weight: bold;
+    margin-bottom: 50px;
+    text-align: center;
+    background: linear-gradient(45deg, #fff, #ffd700, #ffc0cb);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: textShine 5s linear infinite;
+}
+
+.seccion-ubicacion .card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+}
+
+.seccion-ubicacion .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+}
+
+.seccion-ubicacion .card-header {
+    background: linear-gradient(90deg, #1abc9c, #3498db);
+    color: white;
+    padding: 20px;
+    font-size: 24px;
+    font-weight: bold;
+    border-bottom: none;
+    border-radius: 15px 15px 0 0;
+}
+
+.seccion-ubicacion .card-body {
+    padding: 30px;
+    color: white;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.seccion-ubicacion .card-text strong {
+    color: #fff;
+    font-weight: bold;
+}
+
+.seccion-ubicacion .mapa-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 75%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    margin-top: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.seccion-ubicacion .mapa-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* ===== 6. Estilos de Modales y Galería ===== */
+.modal-body .row img.zoomable {
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+}
+
+.modal-body .row img.zoomable:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.6);
+}
+
+#consulto,
+#consulto1,
+#consulto2 {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+#modalImagenAmpliada .modal-dialog {
+    margin: 0;
+    max-width: 100%;
+    width: 100vw;
+    height: 100vh;
+}
+
+#modalImagenAmpliada .modal-content {
+    height: 100vh;
+    border-radius: 0;
+    border: none;
+    background-color: rgba(0, 0, 0, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#modalImagenAmpliada .modal-body {
+    padding: 0;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+}
+
+#imagenAmpliada {
+    max-height: 100vh;
+    max-width: 100vw;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.btn-cerrar-flotante {
+    position: absolute;
+    top: 15px;
+    right: 70px;
+    z-index: 1060;
+    background-color: #e0e0e0;
+    border: none;
+    color: #e74c3c;
+    font-size: 3rem;
+    font-weight: bold;
+    cursor: pointer;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s ease-in-out, background-color 0.2s;
+}
+
+.btn-cerrar-flotante:hover {
+    transform: scale(1.1);
+    background-color: #c0c0c0;
+    color: #c0392b;
+}
+
+.modal .modal-header .btn-close {
+    display: none;
+}
+
+.modal-controls {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 1060;
+}
+
+.modal-controls .btn {
+    background-color: rgba(255, 255, 255, 0.7);
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.modal-controls .btn:hover {
+    background-color: #fff;
+    transform: scale(1.1);
+}
+
+.modal-galeria-fullscreen .modal-dialog {
+    max-width: 100vw;
+    max-height: 100vh;
+    margin: 0;
+    width: 100vw;
+    height: 100vh;
+}
+
+.modal-galeria-fullscreen .modal-content {
+    height: 100vh;
+    border-radius: 0;
+    border: none;
+}
+
+.modal-title {
+    font-size: 5vw !important;
+    line-height: 1.2;
+    font-family: 'Oswald', sans-serif;
+}
+
+.modal-content img,
+.modal-body img {
+    background-color: transparent !important;
+    filter: none !important;
+    box-shadow: none !important;
+    z-index: 10;
+}
+
+.modal-content {
+    background-color: #fff !important;
+}
+
+.modal-backdrop.show {
+    background-color: #fff;
+    opacity: 1 !important;
+}
+
+.fondo-certificados + .pt-5 .titulo-consulta.text-white {
+    color: #333 !important;
+    text-shadow: none !important;
+    -webkit-text-fill-color: unset !important;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.seccion-botones + .pt-5 .titulo-consulta {
+    color: black !important;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+
+.seccion-botones + .pt-5 .row {
+    margin-top: 60px;
+}
+
+.footer-converperu {
+    background: linear-gradient(270deg, #ff5733, #ffc300, #28a745, #17a2b8, #6610f2);
+    background-size: 400% 400%;
+    animation: gradientBackground 10s ease infinite;
+    padding: 40px 20px;
+    text-align: center;
+    color: white;
+    font-family: 'Arial', sans-serif;
+    border-top: 5px solid rgba(255, 255, 255, 0.3);
+}
+
+.footer-converperu h3 {
+    font-size: 2.2em;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+}
+
+.footer-converperu p {
+    font-size: 1.2em;
+    margin-bottom: 25px;
+    font-weight: 300;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+}
+
+.footer-info-box {
+    flex: 1;
+    min-width: 280px;
+    text-align: left;
+    padding: 15px;
+    border-radius: 8px;
+    background: rgba(0,0,0,0.2);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.footer-info-box h4 {
+    font-size: 1.3em;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #f8f9fa;
+}
+
+.footer-converperu .copyright {
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+/* ===== 7. Estilos para la nueva sección de Aula Virtual ===== */
+#aula-virtual {
+    height: 100vh;
+    background: linear-gradient(45deg, #ff1b1bff, #ff1b67ff, #de20ffff, #249dffff, #1ce4ffff);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite alternate;
+    color: var(--color-blanco);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 2rem;
+    text-align: center;
+    overflow: hidden;
+    border-top: 8px solid rgba(255, 255, 255, 0.4);
+    border-bottom: 8px solid rgba(255, 255, 255, 0.4);
+}
+
+#aula-virtual::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="sparkle" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="2" height="2" fill="%23ffffff" opacity="0.1"/><rect x="5" y="5" width="2" height="2" fill="%23ffffff" opacity="0.15"/></pattern></defs><rect x="0" y="0" width="100" height="100" fill="url(%23sparkle)"/></svg>');
+    opacity: 0.2;
+    z-index: 1;
+    animation: sparkleFade 8s ease-in-out infinite alternate;
+}
+
+#aula-virtual .container {
+    position: relative;
+    z-index: 3;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+#aula-virtual .titulo-brillante {
+    font-size: 4.8rem;
+    font-weight: 900;
+    margin-bottom: 25px;
+    background: linear-gradient(90deg, #FFD700, #FF00FF, #00FFFF, #FFD700);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmeringText 8s ease infinite;
+    text-shadow: none !important;
+    letter-spacing: 2px;
+}
+
+#aula-virtual p {
+    font-size: 1.8rem;
+    font-weight: 400;
+    margin-bottom: 40px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    color: #FFF;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+    line-height: 1.6;
+}
+
+#aula-virtual .btn {
+    background: linear-gradient(45deg, #FF4500, #FF8C00, #FF4500);
+    background-size: 200% auto;
+    border: none;
+    font-size: 1.6rem;
+    font-weight: bold;
+    padding: 18px 45px;
+    border-radius: 60px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 20px #FF8C00;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #FFF;
+    text-shadow: none !important;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+#aula-virtual .btn:hover {
+    background-position: right center;
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6), 0 0 30px #FFFF00;
+    border: 2px solid #FFD700;
+    color: #FFF;
+    text-shadow: none !important;
+}
+
+#aula-virtual .btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: skewX(-30deg);
+    transition: all 0.7s ease;
+    z-index: -1;
+}
+
+#aula-virtual .btn:hover::before {
+    left: 100%;
+}
+
+/* ===== 8. Estilos para la Sección de Contacto ===== */
+.seccion-contacto {
+    background-color: #f0f2f5;
+    padding: 60px 0;
+}
+
+.formulario-card {
+    background: #fff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.seccion-contacto .form-label {
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.seccion-contacto .form-control {
+    border-radius: 8px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.seccion-contacto .form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
+}
+
+.seccion-contacto .btn-primary {
+    background-color: #007bff;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.seccion-contacto .btn-primary:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+/* ===== 9. Media Queries (Responsividad) ===== */
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        background-color: rgba(31, 40, 51, 0.95);
+        border-radius: 0 0 10px 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+}
+
+@media (max-width: 768px) {
+    .titulo-certificados { padding: 15px 10px; }
+    .titulo-certificados h1 { font-size: 24px; }
+    .frase-espectacular { font-size: 16px; }
+    .titulo-brillante { font-size: 20px; }
+    .cuadro-img {
+        width: 100%;
+        height: auto;
+    }
+    .navbar-nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .texto-bienvenida {
+        font-size: 3rem;
+    }
+    .texto-bienvenida span {
+        font-size: 5rem;
+    }
+    .texto-direccion {
+        font-size: 1.5rem;
+        top: auto;
+        bottom: 5%;
+    }
+    .seccion-quienes-somos h2 { font-size: 2.5rem; }
+    .seccion-quienes-somos p { font-size: 1rem; }
+    .mision-vision-box { padding: 30px 20px; }
+    .mision-vision-box h3 { font-size: 1.8rem; }
+    .seccion-redes-sociales h1 {
+        font-size: 2.2rem;
+    }
+    .seccion-redes-sociales h3 {
+        font-size: 1.1rem;
+        padding: 0 20px;
+    }
+    .social-icon-wrapper {
+        width: 70px;
+        height: 70px;
+    }
+    .social-icon-link {
+        font-size: 32px;
+    }
+    .seccion-ubicacion h1 { font-size: 36px; }
+    .seccion-ubicacion .card-header { font-size: 20px; }
+    .seccion-ubicacion .card-body { font-size: 16px; }
+    .seccion-ubicacion .mapa-container { padding-bottom: 100%; }
+    .btn-cerrar-flotante {
+        width: 50px;
+        height: 50px;
+        font-size: 1.8rem;
+    }
+    .modal-controls .btn {
+        width: 45px;
+        height: 45px;
+    }
+    #aula-virtual {
+        height: auto;
+    }
+    #aula-virtual .titulo-brillante {
+        font-size: 2.5rem;
+    }
+    #aula-virtual p {
+        font-size: 1.1rem;
+    }
+    #aula-virtual .btn {
+        font-size: 1.2rem;
+        padding: 12px 30px;
+    }
+    #aula-virtual .container {
+        padding: 30px 20px;
+    }
+}
+
+/* ===== 10. Animaciones y Keyframes ===== */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes brillaTexto {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+@keyframes brillaFondo {
+    0% { background-position: 0% 50%; }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes brilloFrase {
+    0%, 100% { text-shadow: 2px 2px 8px rgba(0,0,0,0.8), 0 0 10px #28a745; }
+    50% { text-shadow: 2px 2px 10px rgba(0,0,0,0.9), 0 0 20px #17a2b8; }
+}
+
+@keyframes gradientBackground {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cambiarColorFlotante {
+    0% { color: #FF0000; }
+    25% { color: #0000FF; }
+    50% { color: #FFFF00; }
+    75% { color: #008000; }
+    100% { color: #800080; }
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes shimmeringText {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+@keyframes sparkleFade {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 0.4; }
+}
+
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes textShine {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+/* Clases específicas */
+.titulo-consulta {
+    font-family: 'Times New Roman', Times, serif !important;
+    font-size: 56px !important;
+    color: white;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+    font-weight: bold;
+    margin-bottom: 25px;
+}

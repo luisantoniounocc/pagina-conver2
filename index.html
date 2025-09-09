@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>ConverPerú</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Poppins:wght@600&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="css/estilos.css" as="style">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="spinner"></div>
+        <div class="loading-text">Loading...</div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#inicio">
+                <img src="img/logo.png" alt="Logo ConverPerú" width="40" height="40" class="me-2" />
+                CONVERPERÚ
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#inicio"><i class="fas fa-home me-1"></i>INICIO</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#certificados"><i class="fas fa-graduation-cap me-1"></i>CURSOS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#quienes-somos"><i class="fas fa-users me-1"></i>QUIÉNES SOMOS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#ubicacion"><i class="fas fa-map-marker-alt me-1"></i>UBICACIÓN</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#aula-virtual"><i class="fas fa-chalkboard-teacher me-1"></i>AULA VIRTUAL</a></li>
+                    <li class="nav-item"><a class="nav-link" href="https://wa.me/51971892626" target="_blank" rel="noopener noreferrer"><i class="fas fa-envelope me-1"></i>CONTACTO</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section id="inicio">
+            <h1 class="texto-bienvenida">BIENVENIDOS</h1>
+            <p class="texto-direccion">PASEO LA BREÑA #472 - HUANCAYO 📞 971892626</p>
+        </section>
+
+        <section id="certificados" class="py-5">
+            <div class="container text-center mt-5">
+                <h2 class="titulo-consulta titulo-brillante text-white mb-5">CONSULTA DE DOCUMENTOS ACADÉMICOS EMITIDOS</h2>
+            </div>
+            <div class="container text-center">
+                <div class="d-flex justify-content-center flex-wrap gap-4 mb-5">
+                    <a href="https://docs.google.com/spreadsheets/d/1L7iQin_XFeuednXHOQSImUkjs1YMRT3zW17G3q7MF-Y/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
+                        <img src="img/consulto.png" alt="Consulta de certificados de Asistente Administrativo" class="cuadro-img" />
+                    </a>
+                    <a href="https://docs.google.com/spreadsheets/d/1xy_4EmfNLxpGQWorX4vH_hqJEbPnPskMWqklmZdyKs0/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
+                        <img src="img/consulto2.png" alt="Consulta de certificados de Asistente Contable" class="cuadro-img" />
+                    </a>
+                    <a href="https://docs.google.com/spreadsheets/d/1a4TfUfZF-DK6AoG0smuyXhGVV5MVtqQeqx5RUPR4vKk/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
+                        <img src="img/consulto3.png" alt="Consulta de certificados de Computación" class="cuadro-img" />
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <div class="container text-center mt-5">
+                <h2 class="titulo-consulta titulo-brillante text-white mb-5">CURSOS Y PROGRAMAS A TU DISPOSICIÓN</h2>
+            </div>
+            <div class="container text-center">
+                <div class="d-flex justify-content-center flex-wrap gap-4 mb-5">
+                    <div class="hover-info">
+                        <button type="button" class="btn p-0 border-0 bg-transparent" data-bs-toggle="modal" data-bs-target="#modalGaleria" aria-label="Ver cursos de 4 meses">
+                            <img src="img/item.png" alt="Cursos para 4 meses" class="cuadro-img" />
+                        </button>
+                    </div>
+                    <div class="hover-info">
+                        <button type="button" class="btn p-0 border-0 bg-transparent" data-bs-toggle="modal" data-bs-target="#modalGaleria2" aria-label="Ver cursos avanzados">
+                            <img src="img/item2.png" alt="Cursos avanzados" class="cuadro-img" />
+                        </button>
+                    </div>
+                    <div class="hover-info">
+                        <button type="button" class="btn p-0 border-0 bg-transparent" data-bs-toggle="modal" data-bs-target="#modalGaleria3" aria-label="Ver cursos por sector">
+                            <img src="img/item3.png" alt="Sectores" class="cuadro-img" />
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="aula-virtual" class="py-5">
+            <div class="container text-center">
+                <h2 class="titulo-brillante">ACCEDE A TU AULA VIRTUAL</h2>
+                <p class="lead">Continúa tu aprendizaje y explora tus cursos en nuestra plataforma digital exclusiva para estudiantes. ¡El conocimiento te espera!</p>
+                <a href="#" class="btn btn-primary btn-lg" role="button">INGRESAR AHORA</a>
+            </div>
+        </section>
+
+        <div class="modal fade modal-galeria-fullscreen" id="modalGaleria" tabindex="-1" aria-labelledby="modalGaleriaLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title w-100 text-center" style="font-size: 6.5vw; line-height: 1.2; font-family: 'Oswald', sans-serif;">EN SOLO 04 MESES TRABAJA COMO:</h5>
+                        <button type="button" class="btn-cerrar-flotante" data-bs-dismiss="modal" aria-label="Cerrar">×</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row g-4">
+                            <div class="col-md-4"><img src="img/asistente-secretarial.jpg" alt="Asistente Secretarial" class="img-fluid rounded shadow zoomable" data-modal="modalGaleria" data-src="img/info1.jpg" /></div>
+                            <div class="col-md-4"><img src="img/asistente-administrativo.jpg" alt="Asistente Administrativo" class="img-fluid rounded shadow zoomable" data-modal="modalGaleria" data-src="img/info2.jpg" /></div>
+                            <div class="col-md-4"><img src="img/asistente-contable.jpg" alt="Asistente Contable" class="img-fluid rounded shadow zoomable" data-modal="modalGaleria" data-src="img/info3.jpg" /></div>
+                            <div class="col-md-4"><img src="img/analista-de-credito.jpg" alt="Analista de Crédito" class="img-fluid rounded shadow zoomable" data-modal="modalGaleria" data-src="img/info4.jpg" /></div>
+                            <div class="col-md-4"><img src="img/vendedor-profesional.jpg" alt="Vendedor Profesional" class="img-fluid rounded shadow zoomable" data-modal="modalGaleria" data-src="img/info5.jpg" /></div>
+                            <div class="col-md-4"><img src="img/operador-maquinaria.jpg" alt="Operador de Maquinaria" class="img-fluid rounded shadow zoomable" data-modal="modalGaleria" data-src="img/info6.jpg" /></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade modal-galeria-fullscreen" id="modalGaleria2" tabindex="-1" aria-labelledby="modalGaleria2Label" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title w-100 text-center" style="font-size: 6.5vw; line-height: 1.2; font-family: 'Oswald', sans-serif;">CURSOS DE INFORMÁTICA:</h5>
+                        <button type="button" class="btn-cerrar-flotante" data-bs-dismiss="modal" aria-label="Cerrar">×</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row g-4">
+                            <div class="col-md-3"><img src="img/curso1.jpg" alt="curso1" class="img-fluid rounded shadow zoomable" data-modal="modalGaleria2" data-src="img/curso-info1.jpg" /></div>
+                            <div class="col-md-3"><img src="img/curso2.jpg" alt="curso2" class="img-fluid rounded shadow zoomable" data-modal="modalGaleria2" data-src="img/curso-info2.jpg" /></div>
+                            <div class="col-md-3"><img src="img/curso3.jpg" alt="curso3" class="img-fluid rounded shadow zoomable" data-modal="modalGaleria2" data-src="img/curso-info3.jpg" /></div>
+                            <div class="col-md-3"><img src="img/curso4.jpg" alt="curso4" class="img-fluid rounded shadow zoomable" data-modal="modalGaleria2" data-src="img/curso-info4.jpg" /></div>
+                            <div class="col-md-3"><img src="img/curso5.jpg" alt="curso5" class="img-fluid rounded shadow zoomable" data-modal="modalGaleria2" data-src="img/curso-info5.jpg" /></div>
+                            <div class="col-md-3"><img src="img/curso6.jpg" alt="curso6" class="img-fluid rounded shadow zoomable" data-modal="modalGaleria2" data-src="img/curso-info6.jpg" /></div>
+                            <div class="col-md-3"><img src="img/curso7.jpg" alt="curso7" class="img-fluid rounded shadow zoomable" data-modal="modalGaleria2" data-src="img/curso-info7.jpg" /></div>
+                            <div class="col-md-3"><img src="img/curso8.jpg" alt="curso8" class="img-fluid rounded shadow zoomable" data-modal="modalGaleria2" data-src="img/curso-info8.jpg" /></div>
+                            <div class="col-md-3"><img src="img/curso9.jpg" alt="curso9" class="img-fluid rounded shadow zoomable" data-modal="modalGaleria2" data-src="img/curso-info9.jpg" /></div>
+                            <div class="col-md-3"><img src="img/curso10.jpg" alt="curso10" class="img-fluid rounded shadow zoomable" data-modal="modalGaleria2" data-src="img/curso-info10.jpg" /></div>
+                            <div class="col-md-3"><img src="img/curso11.jpg" alt="curso11" class="img-fluid rounded shadow zoomable" data-modal="modalGaleria2" data-src="img/curso-info11.jpg" /></div>
+                            <div class="col-md-3"><img src="img/curso12.jpg" alt="curso12" class="img-fluid rounded shadow zoomable" data-modal="modalGaleria2" data-src="img/curso-info12.jpg" /></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade modal-galeria-fullscreen" id="modalGaleria3" tabindex="-1" aria-labelledby="modalGaleria3Label" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title w-100 text-center" style="font-size: 6.5vw; line-height: 1.2; font-family: 'Oswald', sans-serif;">CURSOS ADICIONALES:</h5>
+                        <button type="button" class="btn-cerrar-flotante" data-bs-dismiss="modal" aria-label="Cerrar">×</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row g-4">
+                            <div class="col-md-4"><img src="img/sector1.jpg" alt="Sector 1" class="img-fluid rounded shadow zoomable" data-modal="modalGaleria3" data-src="img/sector-info1.jpg" /></div>
+                            <div class="col-md-4"><img src="img/sector2.jpg" alt="Sector 2" class="img-fluid rounded shadow zoomable" data-modal="modalGaleria3" data-src="img/sector-info2.jpg" /></div>
+                            <div class="col-md-4"><img src="img/sector3.jpg" alt="Sector 3" class="img-fluid rounded shadow zoomable" data-modal="modalGaleria3" data-src="img/sector-info3.jpg" /></div>
+                            <div class="col-md-4"><img src="img/sector4.jpg" alt="Sector 4" class="img-fluid rounded shadow zoomable" data-modal="modalGaleria3" data-src="img/sector-info4.jpg" /></div>
+                            <div class="col-md-4"><img src="img/sector5.jpg" alt="Sector 5" class="img-fluid rounded shadow zoomable" data-modal="modalGaleria3" data-src="img/sector-info5.jpg" /></div>
+                            <div class="col-md-4"><img src="img/sector6.jpg" alt="Sector 6" class="img-fluid rounded shadow zoomable" data-modal="modalGaleria3" data-src="img/sector-info6.jpg" /></div>
+                            <div class="col-md-4"><img src="img/sector7.jpg" alt="Sector 7" class="img-fluid rounded shadow zoomable" data-modal="modalGaleria3" data-src="img/sector-info7.jpg" /></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="modalImagenAmpliada" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <button type="button" class="btn-cerrar-flotante" data-bs-dismiss="modal" aria-label="Cerrar">×</button>
+                    <div class="modal-controls">
+                        <button class="btn" id="zoomInBtn">+</button>
+                        <button class="btn" id="resetZoomBtn">↺</button>
+                        <button class="btn" id="zoomOutBtn">-</button>
+                    </div>
+                    <div class="modal-body">
+                        <img id="imagenAmpliada" src="" alt="Imagen ampliada">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section id="quienes-somos" class="seccion-quienes-somos py-5">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10 text-center">
+                        <h2>QUIÉNES SOMOS</h2>
+                        <div class="row justify-content-center mb-5">
+                            <div class="col-lg-10">
+                                <p>En <strong>Conver Perú</strong> te damos la bienvenida al universo de la capacitación virtual. Somos una empresa fundada el <strong>17 de junio de 2013</strong>, dedicada a fortalecer tus conocimientos y habilidades, tanto para estudiantes como para profesionales que buscan actualizarse en un mercado laboral dinámico.</p>
+                                <p>A lo largo de nuestra trayectoria, hemos evolucionado y ampliado nuestra oferta de cursos. Comenzamos con la formación de jóvenes y expandimos nuestro alcance a áreas especializadas como <strong>asistente administrativo, computación, y gestión pública</strong>, siempre con el objetivo de mejorar tu desempeño académico y profesional.</p>
+                                <p>Nos diferenciamos por ofrecer una educación de calidad, accesible y adaptada a las necesidades del siglo XXI, brindando herramientas que te permitirán destacar en tu área.</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <div class="mision-vision-box mision">
+                                    <h3>Misión</h3>
+                                    <p>Capacitar a profesionales y estudiantes mediante cursos de calidad y herramientas innovadoras, para que logren sus objetivos académicos y profesionales con éxito.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="mision-vision-box vision">
+                                    <h3>Visión</h3>
+                                    <p>Ser reconocidos como la institución líder en capacitación virtual, innovando constantemente nuestra oferta académica y contribuyendo al desarrollo de una fuerza laboral altamente competitiva.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ubicacion" class="seccion-ubicacion py-5">
+            <div class="container text-center">
+                <h1>ENCUENTRA NUESTRAS SEDES</h1>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">SEDE TAMBO</div>
+                            <div class="card-body">
+                                <p class="card-text"><strong>Dirección:</strong> Lobato 344 - El Tambo - Huancayo.</p>
+                                <p class="card-text"><strong>Teléfono:</strong> 954 472 651</p>
+                                <p class="card-text"><strong>Horario:</strong> Lunes a Sábado de 8:00 a.m. a 7:00 p.m.</p>
+                                <div class="mapa-container">
+                                    <iframe src="https://www.google.com/maps/embed?pb=!4v1756755353772!6m8!1m7!1sk6pwHXvT7UYf_fQorUfIIQ!2m2!1d-12.05819089671758!2d-75.21460299383655!3f347.81939120316594!4f-7.989439853208012!5f0.7820865974627469" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">SEDE HUANCAYO</div>
+                            <div class="card-body">
+                                <p class="card-text"><strong>Dirección:</strong> Jr. Paseo La Breña N°472 Huancayo.</p>
+                                <p class="card-text"><strong>Teléfono:</strong> 971 892 626</p>
+                                <p class="card-text"><strong>Horario:</strong> Lunes a Sábado de 8:00 a.m. a 9:00 p.m.</p>
+                                <div class="mapa-container">
+                                    <iframe src="https://www.google.com/maps/embed?pb=!4v1756755161090!6m8!1m7!1soD5k8-Y9g9NDpwiXwmuKgQ!2m2!1d-12.07033214114768!2d-75.21333824586459!3f332.5853539003243!4f-9.236462239941602!5f0.7820865974627469" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <section class="seccion-redes-sociales">
+        <div class="container">
+            <h1>Síguenos en Nuestras Redes</h1>
+            <h3>Mantente al tanto de nuestros proyectos, noticias y eventos especiales.</h3>
+            <div class="social-icons-container">
+                <a href="https://www.facebook.com/CONVERPERU/" target="_blank" class="social-icon-link facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://youtube.com/@converperu9141" target="_blank" class="social-icon-link youtube">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="https://www.instagram.com/converperuofficial?igsh=bzZ4ajc0ZmEyOW93" target="_blank" class="social-icon-link instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://x.com/converpe?t=NfDovAYyOkRj3NnWGJIX-A&s=08" target="_blank" class="social-icon-link twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="https://www.tiktok.com/@converperu" target="_blank" class="social-icon-link tiktok">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+            </div>
+            <p class="redes-llamada-accion">¡Únete a nuestra comunidad digital hoy mismo!</p>
+        </div>
+    </section>
+    <footer class="footer-converperu mt-5">
+        <div class="container text-center">
+            <h3>CONVER PERÚ</h3>
+            <p class="slogan">El universo de la capacitación virtual a tu alcance</p>
+            <div class="row justify-content-center g-4">
+                <div class="col-md-5">
+                    <div class="footer-info-box">
+                        <h4 class="mb-2">Oficina Principal</h4>
+                        <p class="mb-1"><i class="fas fa-map-marker-alt me-2"></i>Paseo La Breña 472 - Huancayo</p>
+                        <p class="mb-1"><i class="fas fa-phone me-2"></i><a href="tel:+5197892626" class="text-white text-decoration-none">97892626</a> - <a href="tel:+51212018" class="text-white text-decoration-none">212018</a></p>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="footer-info-box">
+                        <h4 class="mb-2">Sucursal</h4>
+                        <p class="mb-1"><i class="fas fa-map-marker-alt me-2"></i>Lobato 344 - El Tambo</p>
+                        <p class="mb-1"><i class="fas fa-phone me-2"></i><a href="tel:+51954472651" class="text-white text-decoration-none">954472651</a> - <a href="tel:+51229563" class="text-white text-decoration-none">229563</a></p>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-4 mb-3" style="border-color: rgba(255, 255, 255, 0.4);">
+            <p class="copyright mb-0">© 2024 CONVER PERÚ - Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/51971892626" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        function mostrarImagenAmpliada(src, parentModalId) {
+            const parentModal = document.getElementById(parentModalId);
+            const parentModalInstance = bootstrap.Modal.getInstance(parentModal);
+            if (parentModalInstance) {
+                parentModalInstance.hide();
+            }
+
+            const imagenAmpliada = document.getElementById('imagenAmpliada');
+            imagenAmpliada.src = src;
+
+            imagenAmpliada.style.transform = 'scale(1)';
+            imagenAmpliada.dataset.scale = '1';
+            currentScale = 1;
+
+            const modalImagenAmpliada = document.getElementById('modalImagenAmpliada');
+            const modalAmpliadaInstance = new bootstrap.Modal(modalImagenAmpliada, {
+                backdrop: 'static',
+                keyboard: true
+            });
+            modalAmpliadaInstance.show();
+
+            modalImagenAmpliada.dataset.parentModal = parentModalId;
+        }
+
+        document.getElementById('modalImagenAmpliada').addEventListener('hidden.bs.modal', function() {
+            const parentModalId = this.dataset.parentModal;
+            if (parentModalId) {
+                const parentModal = document.getElementById(parentModalId);
+                const parentModalInstance = bootstrap.Modal.getOrCreateInstance(parentModal);
+                parentModalInstance.show();
+            }
+        });
+
+        let currentScale = 1;
+        const ZOOM_INCREMENT = 0.2;
+        const MAX_ZOOM = 3;
+        const MIN_ZOOM = 0.5;
+
+        document.addEventListener("DOMContentLoaded", function() {
+            window.addEventListener('load', function() {
+                const preloader = document.getElementById('preloader');
+                preloader.style.opacity = '0';
+                setTimeout(function() {
+                    preloader.style.display = 'none';
+                }, 500);
+            });
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            document.querySelectorAll('.zoomable').forEach(img => {
+                img.addEventListener('click', function() {
+                    const src = this.getAttribute('data-src');
+                    const parentModalId = this.getAttribute('data-modal');
+                    mostrarImagenAmpliada(src, parentModalId);
+                });
+            });
+
+            const imagenAmpliada = document.getElementById('imagenAmpliada');
+            const zoomInBtn = document.getElementById('zoomInBtn');
+            const zoomOutBtn = document.getElementById('zoomOutBtn');
+            const resetZoomBtn = document.getElementById('resetZoomBtn');
+
+            if (zoomInBtn && zoomOutBtn && resetZoomBtn && imagenAmpliada) {
+                zoomInBtn.addEventListener('click', function() {
+                    if (currentScale < MAX_ZOOM) {
+                        currentScale += ZOOM_INCREMENT;
+                        imagenAmpliada.style.transform = `scale(${currentScale})`;
+                    }
+                });
+
+                zoomOutBtn.addEventListener('click', function() {
+                    if (currentScale > MIN_ZOOM) {
+                        currentScale -= ZOOM_INCREMENT;
+                        imagenAmpliada.style.transform = `scale(${currentScale})`;
+                    }
+                });
+
+                resetZoomBtn.addEventListener('click', function() {
+                    currentScale = 1;
+                    imagenAmpliada.style.transform = 'scale(1)';
+                });
+
+                imagenAmpliada.addEventListener('wheel', function(e) {
+                    e.preventDefault();
+                    if (e.deltaY < 0) {
+                        if (currentScale < MAX_ZOOM) {
+                            currentScale += ZOOM_INCREMENT;
+                        }
+                    } else {
+                        if (currentScale > MIN_ZOOM) {
+                            currentScale -= ZOOM_INCREMENT;
+                        }
+                    }
+                    imagenAmpliada.style.transform = `scale(${currentScale})`;
+                });
+            }
+        });
+    </script>
+</body>
+</html>
